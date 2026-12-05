@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMADI FASHION CLOTH SHOP — Timeless Clothing, Thoughtfully Made</title>
+<meta name="description" content="HAMADI FASHION CLOTH SHOP — a modern clothing boutique offering tailored coats, linen essentials, denim and handcrafted accessories. Explore the collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">HAMADI<span>Fashion Cloth Shop</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navlinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="images/hero.png" alt="Models wearing HAMADI FASHION clothing in a sunlit boutique">
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Est. 2014 · Crafted in small batches</p>
+    <h1>Clothing that carries you through the seasons.</h1>
+    <p>Tailored coats, breathable linen and handcrafted accessories — designed to be worn for years, not a single trend cycle.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="collection.html">Shop the Collection</a>
+      <a class="btn btn-ghost" style="color:var(--cream);border-color:rgba(248,243,236,0.5)" href="about.html">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Free shipping over $150</span><span>·</span>
+    <span>Ethically sourced fabrics</span><span>·</span>
+    <span>30-day easy returns</span><span>·</span>
+    <span>New arrivals every season</span><span>·</span>
+    <span>Free shipping over $150</span><span>·</span>
+    <span>Ethically sourced fabrics</span><span>·</span>
+    <span>30-day easy returns</span><span>·</span>
+    <span>New arrivals every season</span><span>·</span>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<section>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">The Edit</p>
+      <h2>Featured pieces</h2>
+      <p class="lead" style="margin:0 auto">A curated selection from our current season — the pieces our customers reach for again and again.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <div class="card-media">
+          <span class="tag">Bestseller</span>
+          <img src="images/blazer.png" alt="Tailored camel wool blazer">
+        </div>
+        <div class="card-body">
+          <p class="card-cat">Outerwear</p>
+          <h3>The Camel Blazer</h3>
+          <p class="price">$189</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <span class="tag">New</span>
+          <img src="images/dress.png" alt="Flowing ivory linen midi dress">
+        </div>
+        <div class="card-body">
+          <p class="card-cat">Dresses</p>
+          <h3>Ivory Linen Midi</h3>
+          <p class="price">$145</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="images/denim.png" alt="Deep indigo denim jacket">
+        </div>
+        <div class="card-body">
+          <p class="card-cat">Denim</p>
+          <h3>Indigo Denim Jacket</h3>
+          <p class="price">$128</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="images/shirt.png" alt="Crisp white oversized linen shirt">
+        </div>
+        <div class="card-body">
+          <p class="card-cat">Shirts</p>
+          <h3>Oversized Linen Shirt</h3>
+          <p class="price">$98</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <span class="tag sale">Sale</span>
+          <img src="images/knit.png" alt="Chunky cream merino wool knit sweater">
+        </div>
+        <div class="card-body">
+          <p class="card-cat">Knitwear</p>
+          <h3>Merino Knit Sweater</h3>
+          <p class="price">$112 <s>$140</s></p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="images/scarf.png" alt="Handwoven silk scarf in terracotta and gold">
+        </div>
+        <div class="card-body">
+          <p class="card-cat">Accessories</p>
+          <h3>Handwoven Silk Scarf</h3>
+          <p class="price">$64</p>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center;margin-top:56px" class="reveal">
+      <a class="btn btn-ghost" href="collection.html">View All Pieces</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY SPLIT -->
+<section class="bg-sand">
+  <div class="wrap split">
+    <div class="split-media reveal">
+      <img src="images/boutique.png" alt="Interior of the HAMADI FASHION boutique">
+      <div class="accent"></div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Our Craft</p>
+      <h2>Made to be worn, not replaced.</h2>
+      <p>Every HAMADI piece begins with the fabric. We work with mills that share our standards — natural fibres, responsible dyeing, and a finish that softens with every wear.</p>
+      <p>From the first sketch to the final stitch, our small team oversees each garment. It is slower work, and we think it shows.</p>
+      <div class="stat-row">
+        <div class="stat"><b>10+</b><span>Years crafting</span></div>
+        <div class="stat"><b>40k</b><span>Happy customers</span></div>
+        <div class="stat"><b>100%</b><span>Natural fibres</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Why HAMADI</p>
+      <h2>Considered in every detail</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="value reveal">
+        <div class="num">01</div>
+        <h3>Ethical sourcing</h3>
+        <p>We trace every fabric to its mill and choose partners who pay fair wages and treat their people well.</p>
+      </div>
+      <div class="value reveal">
+        <div class="num">02</div>
+        <h3>Timeless design</h3>
+        <p>Silhouettes built to outlast trends — pieces you will still be reaching for in five years.</p>
+      </div>
+      <div class="value reveal">
+        <div class="num">03</div>
+        <h3>Small-batch quality</h3>
+        <p>Limited runs mean closer attention to every seam, button and finish. No mass production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="bg-sand">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Kind Words</p>
+      <h2>Loved by our customers</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>“The blazer is the best-made piece in my wardrobe. It fits like it was tailored for me.”</p>
+        <p class="who">— Amina R.</p>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Beautiful fabrics and honest quality. I have washed my linen shirt a hundred times and it still looks new.”</p>
+        <p class="who">— Daniel K.</p>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Fast delivery, lovely packaging, and a team that actually answers when you write. Rare these days.”</p>
+        <p class="who">— Sofia M.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="bg-charcoal newsletter">
+  <div class="wrap reveal">
+    <p class="eyebrow" style="color:var(--clay)">Stay in the loop</p>
+    <h2>Be first to see new arrivals</h2>
+    <p class="lead" style="margin:0 auto">Join our list for early access to seasonal drops, styling notes and members-only offers.</p>
+    <form onsubmit="return subscribeNote(event)">
+      <input type="email" placeholder="Your email address" aria-label="Email address" required>
+      <button class="btn btn-light" type="submit">Subscribe</button>
+    </form>
+    <p class="form-note" id="subNote" style="color:rgba(248,243,236,0.6)"></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">HAMADI<span>Fashion Cloth Shop</span></div>
+        <p style="max-width:34ch">Timeless clothing, thoughtfully made. A modern boutique for people who value quality over quantity.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Pinterest">PT</a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="collection.html">All Pieces</a>
+        <a href="collection.html">Outerwear</a>
+        <a href="collection.html">Dresses</a>
+        <a href="collection.html">Accessories</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="about.html">Our Craft</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html">Visit the Shop</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="contact.html">Shipping &amp; Returns</a>
+        <a href="contact.html">Size Guide</a>
+        <a href="contact.html">FAQ</a>
+        <a href="contact.html">Care Instructions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HAMADI FASHION CLOTH SHOP. All rights reserved.</span>
+      <span>Designed with care · Made to last</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Newsletter — demo only, nothing is sent anywhere
+  function subscribeNote(e) {
+    e.preventDefault();
+    document.getElementById('subNote').textContent =
+      'This is a demo form — no email is sent. Please contact us directly at hello@hamadifashion.com.';
+    return false;
+  }
+</script>
+</body>
+</html>
